@@ -21,6 +21,14 @@ app.secret_key = get_env("SECRET_KEY", required=True)
 
 cors_origin = get_env("CORS_ORIGIN", "http://localhost:5173")
 
+app.config.update(
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_SAMESITE='None',
+    SESSION_COOKIE_HTTPONLY=True,
+    REMEMBER_COOKIE_SECURE=True,
+    REMEMBER_COOKIE_SAMESITE='None'
+)
+
 CORS(
     app,
     resources={r"/api/*": {"origins": cors_origin}},
